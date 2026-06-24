@@ -1,0 +1,129 @@
+ ```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Creator | Ольга Филатова</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="images/avatar.png" alt="Ольга Филатова" class="avatar">
+
+    <h1>Ольга Филатова</h1>
+
+    <p class="subtitle">
+        AI Creator • Комиксы • Музыкальные клипы • Pinterest-контент
+    </p>
+
+    <p class="description">
+        Создаю визуальные истории, персонажей и контент с помощью искусственного интеллекта.
+        Оставьте заявку и расскажите о вашем проекте.
+    </p>
+
+    <form id="contactForm">
+
+        <label for="name">Имя</label>
+        <input type="text" id="name">
+
+        <div class="error" id="nameError"></div>
+
+        <label for="email">Email</label>
+        <input type="text" id="email">
+
+        <div class="error" id="emailError"></div>
+
+        <label for="message">Сообщение</label>
+        <textarea id="message"></textarea>
+
+        <div class="error" id="messageError"></div>
+
+        <div class="checkbox-row">
+            <input type="checkbox" id="agree">
+            <label for="agree">Согласен(на) на обработку данных</label>
+        </div>
+
+        <div class="error" id="agreeError"></div>
+
+        <button type="submit">Отправить сообщение</button>
+
+    </form>
+
+    <div id="successMessage" class="success"></div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    document.getElementById("nameError").textContent = "";
+    document.getElementById("emailError").textContent = "";
+    document.getElementById("messageError").textContent = "";
+    document.getElementById("agreeError").textContent = "";
+    document.getElementById("successMessage").textContent = "";
+
+    let valid = true;
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const agree = document.getElementById("agree").checked;
+
+    if(name === ""){
+        document.getElementById("nameError").textContent =
+        "Введите имя";
+        valid = false;
+    }
+
+    const atPos = email.indexOf("@");
+    const dotPos = email.lastIndexOf(".");
+
+    if(
+        email === "" ||
+        atPos < 1 ||
+        dotPos < atPos + 2 ||
+        dotPos === email.length - 1
+    ){
+        document.getElementById("emailError").textContent =
+        "Введите корректный email";
+        valid = false;
+    }
+
+    if(message.length < 10){
+        document.getElementById("messageError").textContent =
+        "Сообщение должно содержать минимум 10 символов";
+        valid = false;
+    }
+
+    if(!agree){
+        document.getElementById("agreeError").textContent =
+        "Необходимо дать согласие";
+        valid = false;
+    }
+
+    if(valid){
+
+        document.getElementById("successMessage").textContent =
+        "Спасибо! Сообщение отправлено.";
+
+        form.reset();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
+       
